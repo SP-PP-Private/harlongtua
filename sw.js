@@ -1,5 +1,5 @@
 /* Random หารลงตัว — offline cache */
-const CACHE='rdg-v2.8';
+const CACHE='rdg-v2.9';
 const FILES=['./','index.html','manifest.webmanifest','lib/qrcode.js',
  'icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','icons/favicon-64.png',
  ...['300','400','500','600','800'].flatMap(w=>[`fonts/kanit-thai-${w}-normal.woff2`,`fonts/kanit-latin-${w}-normal.woff2`]),
