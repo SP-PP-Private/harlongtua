@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#07150f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="หารลงตัว">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon-64.png">
@@ -39,7 +39,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 button:disabled{cursor:default}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .tools{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:5;display:flex;gap:8px}
-.ib{width:44px;height:44px;border-radius:14px;background:rgba(15,34,25,.8);backdrop-filter:blur(8px);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink)}
+.topSafe{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:#07150f;z-index:8;pointer-events:none}
+.ib{width:44px;height:44px;border-radius:14px;background:#0f2219;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink)}
 .ib:hover:not(:disabled){border-color:var(--gold)}
 @media(max-width:400px){.tools{gap:5px}.tools .ib{width:40px}.pc button{width:34px}}.ib:disabled{opacity:.4}
 main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);gap:clamp(14px,2vw,28px);max-width:1360px;margin:auto;align-items:center;min-height:100dvh;
@@ -57,8 +58,25 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr
 .sk{display:flex;gap:5px}
 .sk i{font:700 11px/1 Orbitron,monospace;font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(255,64,87,.45);color:rgba(255,143,163,.6)}
 .sk i.on{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 0 10px rgba(255,64,87,.6)}
-.pl.turn{background:var(--card2);border-color:var(--gold);transform:scale(1.03);box-shadow:0 10px 30px -10px rgba(255,209,102,.45)}
-.pl.turn .st{color:var(--gold)}
+.pl{position:relative}
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+.pl.turn{background:radial-gradient(120% 140% at 0% 50%,rgba(255,209,102,.16),transparent 60%),var(--card2);border-color:rgba(255,209,102,.35);transform:scale(1.03);animation:plGlow 1.8s ease-in-out infinite}
+.pl.turn::before{content:"";position:absolute;inset:-2px;border-radius:18px;padding:2px;pointer-events:none;
+ background:conic-gradient(from var(--ang),transparent 0deg,transparent 200deg,#ffd166 280deg,#fff7d6 320deg,#ffd166 345deg,transparent 360deg);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:plSpin 2.2s linear infinite}
+.pl.turn .av{animation:avPulse 1.8s ease-out infinite}
+.pl.turn .st{color:var(--gold);font-weight:500;background:linear-gradient(90deg,#ffd166 0%,#ffd166 40%,#fff7d6 50%,#ffd166 60%,#ffd166 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2.2s linear infinite}
+.pl.turn .nm span{color:#fff3cc;text-shadow:0 0 12px rgba(255,209,102,.55)}
+.pl.enter{animation:plEnter .5s cubic-bezier(.2,1.5,.4,1)}
+@keyframes plSpin{to{--ang:360deg}}
+@keyframes plGlow{0%,100%{box-shadow:0 10px 30px -12px rgba(255,209,102,.35)}50%{box-shadow:0 0 0 1px rgba(255,209,102,.25),0 0 34px 2px rgba(255,209,102,.45)}}
+@keyframes avPulse{0%{box-shadow:0 0 0 0 rgba(255,209,102,.75)}80%,100%{box-shadow:0 0 0 12px rgba(255,209,102,0)}}
+@keyframes shine{from{background-position:150% 0}to{background-position:-100% 0}}
+@keyframes plEnter{0%{transform:scale(.94);filter:brightness(1.6)}100%{transform:scale(1.03);filter:none}}
+.nd .halo{fill:none;stroke:#ffd166;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:halo 1.6s ease-out infinite}
+@keyframes halo{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.45,1.9)}}
+.nd.cur rect:not(.halo){animation:ndGlow 1.6s ease-in-out infinite}
+@keyframes ndGlow{50%{filter:drop-shadow(0 0 6px rgba(255,209,102,.9))}}
 .pl.pass .st{color:var(--mint)}.pl.pass .av{box-shadow:0 0 0 2px var(--mint)}
 .pl.done{opacity:.55}
 .pl.lose{background:#24121a;border-color:rgba(255,64,87,.5)}.pl.lose .st{color:var(--pink)}.pl.lose .av{filter:grayscale(1)}
@@ -185,7 +203,7 @@ textarea.in{min-height:132px;resize:vertical;line-height:1.6}
 .nb .in{padding-left:42px;height:46px}
 .nb .in::placeholder{color:#55705f}
 .nb.add{animation:hop .3s cubic-bezier(.2,1.5,.4,1)}
-.pc{position:absolute;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));z-index:5;display:flex;align-items:center;height:44px;border-radius:14px;background:rgba(15,34,25,.8);backdrop-filter:blur(8px);border:1px solid var(--line)}
+.pc{position:absolute;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));z-index:5;display:flex;align-items:center;height:44px;border-radius:14px;background:#0f2219;border:1px solid var(--line)}
 .pc button{width:40px;height:44px;font-size:20px;color:var(--ink)}.pc button:disabled{opacity:.3}
 .pcv{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--dim);padding:0 2px}.pcv b{font:900 18px Orbitron,monospace;color:var(--gold)}
 .lay-l .pc{top:max(6px,env(safe-area-inset-top));height:36px;border-radius:10px}.lay-l .pc button{height:36px;width:32px}
@@ -263,6 +281,7 @@ body.dragging{cursor:grabbing}
 </style>
 </head>
 <body>
+<div class="topSafe" aria-hidden="true"></div>
 <div class="pc" id="pc"><button id="pcM" aria-label="ลดผู้เล่น">−</button><span class="pcv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14.5c2.4 0 4.1 1.5 4.6 4"/></svg><b id="pcN">6</b>คน</span><button id="pcP" aria-label="เพิ่มผู้เล่น">+</button></div>
 <div class="tools">
   <button class="ib lang" id="btnLang" aria-label="สลับภาษา" title="สลับภาษา">EN</button>
@@ -345,10 +364,10 @@ body.dragging{cursor:grabbing}
     </div>
   </div>
   <div class="db" id="pHis" hidden>
-    <div class="sum"><div>เวอร์ชันเกม<b>2.6</b></div><div>รอบที่<b id="mRound">1</b></div><div>ช่วงตัวเลข<b id="mRange">1–100</b></div><div>แพ้เมื่อไม่ผ่าน<b id="mLimit">2</b></div><div>ผู้แพ้<b id="mLosers">0/1</b></div><div>ผู้เล่น<b id="mPlayers">6</b></div></div>
+    <div class="sum"><div>เวอร์ชันเกม<b>2.7</b></div><div>รอบที่<b id="mRound">1</b></div><div>ช่วงตัวเลข<b id="mRange">1–100</b></div><div>แพ้เมื่อไม่ผ่าน<b id="mLimit">2</b></div><div>ผู้แพ้<b id="mLosers">0/1</b></div><div>ผู้เล่น<b id="mPlayers">6</b></div></div>
     <div class="log" id="log" data-empty="ยังไม่มีประวัติ"></div>
   </div>
-  <div class="df" id="sFoot"><div class="err" id="sErr"></div><div class="note" id="shMsg" hidden></div><span class="credit" style="text-align:start">เวอร์ชัน 2.6 · 21 พ.ย. 2026<br>Developed &amp; Designed by Somsak Pongchavalitkool</span><span class="sp"></span><button class="btn" id="sCancel">ยกเลิก</button><button class="btn pri" id="sSave">บันทึก</button></div>
+  <div class="df" id="sFoot"><div class="err" id="sErr"></div><div class="note" id="shMsg" hidden></div><span class="credit" style="text-align:start">เวอร์ชัน 2.7 · 21 พ.ย. 2026<br>Developed &amp; Designed by Somsak Pongchavalitkool</span><span class="sp"></span><button class="btn" id="sCancel">ยกเลิก</button><button class="btn pri" id="sSave">บันทึก</button></div>
 </div></div>
 
 <!-- divisor question -->
@@ -413,7 +432,7 @@ const $=id=>document.getElementById(id);
 const COLORS=['#ffd166','#3ef0a0','#7cc7ff','#ff8fa3','#c9a7ff','#ffb067','#9be564','#f4ead2','#62e0e0','#ff7ae0'];
 let lang='th';
 const L=(a,b)=>lang==='en'?b:a;
-const EN={"ลดผู้เล่น": "Remove player", "คน": "players", "เพิ่มผู้เล่น": "Add player", "จัดลำดับผู้เล่น": "Arrange players", "สุ่ม/สลับลำดับผู้เล่น": "Shuffle / swap seats", "เริ่มเกมใหม่": "New game", "ตั้งค่า": "Settings", "รอบที่": "Round", "ตัวหาร": "Divisor", "ลดตัวหาร": "Decrease divisor", "ตัวหาร (แตะเพื่อเลือก)": "Divisor (tap to pick)", "เพิ่มตัวหาร": "Increase divisor", "เลือกตัวหาร": "Pick a divisor", "พิมพ์เลขอื่นได้ที่ช่องด้านบน": "Type any other number in the box above", "กด RANDOM เพื่อเริ่ม": "Press RANDOM to start", "เมนู": "Menu", "ปิด": "Close", "วิธีเล่น": "How to play", "ประวัติ": "History", "ผู้เล่น": "Players", "จำนวนผู้เล่น": "Number of players", "ลดจำนวนผู้เล่น": "Fewer players", "เพิ่มจำนวนผู้เล่น": "More players", "แตะกล่องเพื่อพิมพ์ชื่อ · เลขในกล่องคือลำดับการเล่น": "Tap a box to type a name · the number is the playing order", "กติกา": "Rules", "เลขต่ำสุด": "Lowest number", "เลขสูงสุด": "Highest number", "ไม่ผ่านกี่ครั้งถือว่าแพ้": "Fails before losing", "จำนวนผู้แพ้ที่ต้องการ": "Losers needed", "การเล่น": "Gameplay", "เวลาหมุน (วินาที)": "Spin time (seconds)", "เสียงประกอบ": "Sound effects", "เปิด": "On", "การแสดงผล": "Layout", "อัตโนมัติ": "Auto", "แนวตั้ง": "Portrait", "แนวนอน": "Landscape", "ภาษา": "Language", "ตั้งตัวหาร": "Set the divisor", "แตะตัวเลขตัวหารบนโต๊ะเพื่อเลือก 2–11 หรือพิมพ์เอง เปลี่ยนได้ก่อนเริ่มแต่ละรอบ": "Tap the divisor on the table to pick 2–11, or type one. It can change before each round.", "ผลัดกันกด RANDOM": "Take turns pressing RANDOM", "เล่นตามลำดับบนลู่วิ่ง ลูกศรสีทองชี้คนถัดไป": "Play in track order; the gold arrow points to the next player.", "หารลงตัว = ผ่าน": "Divides evenly = pass", "คนที่ผ่านออกจากลู่ รอเล่นรอบถัดไป · หารไม่ลงตัวต้องเล่นต่อในวนถัดไป": "Passed players leave the track until next round · otherwise play again next lap.", "ผ่านพร้อมกันหมด = เล่นใหม่": "Everyone passes = replay", "ถ้าในวนเดียวทุกคนที่เหลือผ่านหมด คนกลุ่มนั้นเล่นวนนั้นใหม่": "If everyone left passes in one lap, that group replays the lap.", "เหลือคนสุดท้าย = ขึ้นบัญชี": "Last one left = strike", "คนที่เหลือไม่ผ่านคนเดียวได้แต้มแดง 1 ครั้ง และเป็นคนตั้งตัวหาร + เริ่มก่อนในรอบหน้า": "The only player left gets a red strike, then sets the divisor and starts next round.", "ครบเกณฑ์ = แพ้": "Strike limit = lose", "ไม่ผ่านครบตามที่ตั้งไว้ถือว่าแพ้ คนถัดไปในลำดับจะตั้งตัวหารและเริ่มแทน": "Reaching the strike limit means you lose; the next player in order sets the divisor and starts.", "ได้ผู้แพ้ครบ = จบเกม": "Enough losers = game over", "ผู้แพ้ร่วมกันเลี้ยงกาแฟเพื่อนๆ รอบวง": "The losers buy coffee for the whole table.", "ปุ่มลัด": "Shortcuts", "จัดลำดับ: สุ่ม · แตะ 2 คนเพื่อสลับ · กดค้างแล้วลากเพื่อแทรก": "Arrange: shuffle · tap 2 to swap · long-press and drag to insert", "เริ่มเกมใหม่ ·": "New game ·", "เมนู · แตะชื่อบนการ์ดเพื่อแก้ชื่อ": "Menu · tap a name on a card to rename", "เวอร์ชันเกม": "Game version", "ช่วงตัวเลข": "Number range", "แพ้เมื่อไม่ผ่าน": "Lose after", "ผู้แพ้": "Losers", "ยกเลิก": "Cancel", "บันทึก": "Save", "ก่อนเริ่มรอบที่": "Before round", "เป็นผู้ตั้งตัวหาร และเริ่มก่อน": "sets the divisor and goes first", "จะเปลี่ยนตัวหารหรือไม่?": "Change the divisor?", "ลด": "Decrease", "ตัวหารใหม่": "New divisor", "เพิ่ม": "Increase", "ใช้ตัวหารเดิม": "Keep divisor", "เริ่มรอบใหม่": "Start round", "สุ่มลำดับผู้เล่น": "Shuffle players", "แตะ 2 คนเพื่อสลับที่ · หรือกดค้างแล้วลากไปวางเพื่อแทรกลำดับ": "Tap 2 players to swap · or long-press and drag to insert", "รอบนี้เริ่มสุ่มไปแล้ว · จัดลำดับได้หลังจบรอบ": "This round has started · arrange after it ends", "คืนค่าเดิม": "Reset", "ใช้ลำดับนี้": "Use this order", "เริ่มเกมใหม่?": "Start a new game?", "คะแนนและสถานะทั้งหมดจะถูกล้าง รายชื่อและการตั้งค่ายังอยู่": "All scores will be cleared. Names and settings stay.", "ได้คนเลี้ยงกาแฟแล้ว!": "We have our coffee buyers!", "ผู้แพ้ต้องร่วมกันเลี้ยงกาแฟเพื่อนๆ รอบวง": "The losers buy coffee for the whole table.", "ดูโต๊ะ": "View table", "เล่นเกมใหม่": "Play again", "สลับภาษา": "Switch language", "แชร์": "Share", "QR code ชวนเพื่อนเล่น": "QR code to invite friends", "สแกนเพื่อเล่น": "Scan to play", "ลิงก์เกม": "Game link", "คัดลอกลิงก์": "Copy link", "บันทึกรูป QR": "Save QR image", "แชร์…": "Share…", "ติดตั้งเป็นแอป": "Install as an app", "แสดง QR เต็มจอให้เพื่อนสแกน": "Show full-screen QR for friends", "สแกนด้วยกล้องมือถือ เพื่อเล่นและติดตั้งเกม": "Scan with your phone camera to play and install", "เล่น + ติดตั้งแอป": "Play + install app", "ลิงก์ claude.ai": "claude.ai link", "เลือกลิงก์": "Choose link", "เวอร์ชัน 2.6 · 21 พ.ย. 2026": "Version 2.6 · 21 Nov 2026"};
+const EN={"ลดผู้เล่น": "Remove player", "คน": "players", "เพิ่มผู้เล่น": "Add player", "จัดลำดับผู้เล่น": "Arrange players", "สุ่ม/สลับลำดับผู้เล่น": "Shuffle / swap seats", "เริ่มเกมใหม่": "New game", "ตั้งค่า": "Settings", "รอบที่": "Round", "ตัวหาร": "Divisor", "ลดตัวหาร": "Decrease divisor", "ตัวหาร (แตะเพื่อเลือก)": "Divisor (tap to pick)", "เพิ่มตัวหาร": "Increase divisor", "เลือกตัวหาร": "Pick a divisor", "พิมพ์เลขอื่นได้ที่ช่องด้านบน": "Type any other number in the box above", "กด RANDOM เพื่อเริ่ม": "Press RANDOM to start", "เมนู": "Menu", "ปิด": "Close", "วิธีเล่น": "How to play", "ประวัติ": "History", "ผู้เล่น": "Players", "จำนวนผู้เล่น": "Number of players", "ลดจำนวนผู้เล่น": "Fewer players", "เพิ่มจำนวนผู้เล่น": "More players", "แตะกล่องเพื่อพิมพ์ชื่อ · เลขในกล่องคือลำดับการเล่น": "Tap a box to type a name · the number is the playing order", "กติกา": "Rules", "เลขต่ำสุด": "Lowest number", "เลขสูงสุด": "Highest number", "ไม่ผ่านกี่ครั้งถือว่าแพ้": "Fails before losing", "จำนวนผู้แพ้ที่ต้องการ": "Losers needed", "การเล่น": "Gameplay", "เวลาหมุน (วินาที)": "Spin time (seconds)", "เสียงประกอบ": "Sound effects", "เปิด": "On", "การแสดงผล": "Layout", "อัตโนมัติ": "Auto", "แนวตั้ง": "Portrait", "แนวนอน": "Landscape", "ภาษา": "Language", "ตั้งตัวหาร": "Set the divisor", "แตะตัวเลขตัวหารบนโต๊ะเพื่อเลือก 2–11 หรือพิมพ์เอง เปลี่ยนได้ก่อนเริ่มแต่ละรอบ": "Tap the divisor on the table to pick 2–11, or type one. It can change before each round.", "ผลัดกันกด RANDOM": "Take turns pressing RANDOM", "เล่นตามลำดับบนลู่วิ่ง ลูกศรสีทองชี้คนถัดไป": "Play in track order; the gold arrow points to the next player.", "หารลงตัว = ผ่าน": "Divides evenly = pass", "คนที่ผ่านออกจากลู่ รอเล่นรอบถัดไป · หารไม่ลงตัวต้องเล่นต่อในวนถัดไป": "Passed players leave the track until next round · otherwise play again next lap.", "ผ่านพร้อมกันหมด = เล่นใหม่": "Everyone passes = replay", "ถ้าในวนเดียวทุกคนที่เหลือผ่านหมด คนกลุ่มนั้นเล่นวนนั้นใหม่": "If everyone left passes in one lap, that group replays the lap.", "เหลือคนสุดท้าย = ขึ้นบัญชี": "Last one left = strike", "คนที่เหลือไม่ผ่านคนเดียวได้แต้มแดง 1 ครั้ง และเป็นคนตั้งตัวหาร + เริ่มก่อนในรอบหน้า": "The only player left gets a red strike, then sets the divisor and starts next round.", "ครบเกณฑ์ = แพ้": "Strike limit = lose", "ไม่ผ่านครบตามที่ตั้งไว้ถือว่าแพ้ คนถัดไปในลำดับจะตั้งตัวหารและเริ่มแทน": "Reaching the strike limit means you lose; the next player in order sets the divisor and starts.", "ได้ผู้แพ้ครบ = จบเกม": "Enough losers = game over", "ผู้แพ้ร่วมกันเลี้ยงกาแฟเพื่อนๆ รอบวง": "The losers buy coffee for the whole table.", "ปุ่มลัด": "Shortcuts", "จัดลำดับ: สุ่ม · แตะ 2 คนเพื่อสลับ · กดค้างแล้วลากเพื่อแทรก": "Arrange: shuffle · tap 2 to swap · long-press and drag to insert", "เริ่มเกมใหม่ ·": "New game ·", "เมนู · แตะชื่อบนการ์ดเพื่อแก้ชื่อ": "Menu · tap a name on a card to rename", "เวอร์ชันเกม": "Game version", "ช่วงตัวเลข": "Number range", "แพ้เมื่อไม่ผ่าน": "Lose after", "ผู้แพ้": "Losers", "ยกเลิก": "Cancel", "บันทึก": "Save", "ก่อนเริ่มรอบที่": "Before round", "เป็นผู้ตั้งตัวหาร และเริ่มก่อน": "sets the divisor and goes first", "จะเปลี่ยนตัวหารหรือไม่?": "Change the divisor?", "ลด": "Decrease", "ตัวหารใหม่": "New divisor", "เพิ่ม": "Increase", "ใช้ตัวหารเดิม": "Keep divisor", "เริ่มรอบใหม่": "Start round", "สุ่มลำดับผู้เล่น": "Shuffle players", "แตะ 2 คนเพื่อสลับที่ · หรือกดค้างแล้วลากไปวางเพื่อแทรกลำดับ": "Tap 2 players to swap · or long-press and drag to insert", "รอบนี้เริ่มสุ่มไปแล้ว · จัดลำดับได้หลังจบรอบ": "This round has started · arrange after it ends", "คืนค่าเดิม": "Reset", "ใช้ลำดับนี้": "Use this order", "เริ่มเกมใหม่?": "Start a new game?", "คะแนนและสถานะทั้งหมดจะถูกล้าง รายชื่อและการตั้งค่ายังอยู่": "All scores will be cleared. Names and settings stay.", "ได้คนเลี้ยงกาแฟแล้ว!": "We have our coffee buyers!", "ผู้แพ้ต้องร่วมกันเลี้ยงกาแฟเพื่อนๆ รอบวง": "The losers buy coffee for the whole table.", "ดูโต๊ะ": "View table", "เล่นเกมใหม่": "Play again", "สลับภาษา": "Switch language", "แชร์": "Share", "QR code ชวนเพื่อนเล่น": "QR code to invite friends", "สแกนเพื่อเล่น": "Scan to play", "ลิงก์เกม": "Game link", "คัดลอกลิงก์": "Copy link", "บันทึกรูป QR": "Save QR image", "แชร์…": "Share…", "ติดตั้งเป็นแอป": "Install as an app", "แสดง QR เต็มจอให้เพื่อนสแกน": "Show full-screen QR for friends", "สแกนด้วยกล้องมือถือ เพื่อเล่นและติดตั้งเกม": "Scan with your phone camera to play and install", "เล่น + ติดตั้งแอป": "Play + install app", "ลิงก์ claude.ai": "claude.ai link", "เลือกลิงก์": "Choose link", "เวอร์ชัน 2.7 · 21 พ.ย. 2026": "Version 2.7 · 21 Nov 2026"};
 const DEF={names:['ต้น','บอล','แนน','ปอ','เจ','มิว'],min:1,max:100,limit:2,losers:1,spin:3,sound:true,layout:'auto'};
 let cfg={...DEF,names:[...DEF.names]};
 try{const s=JSON.parse(localStorage.getItem('rdg_cfg'));if(s&&Array.isArray(s.names)&&s.names.length>1)cfg={...DEF,...s}}catch(e){}
@@ -481,6 +500,7 @@ function render(){
   go.textContent=G.phase==='roundEnd'?L('รอบถัดไป','NEXT ROUND'):G.phase==='over'?L('จบเกม','GAME OVER'):'RANDOM';go.classList.toggle('next',G.phase==='roundEnd');
   $('pcN').textContent=P.length;{const lk=seatLocked();$('pcM').disabled=lk||P.length<=2;$('pcP').disabled=lk||P.length>=16;$('pc').title=lk?L('เปลี่ยนจำนวนผู้เล่นได้ก่อนเริ่มสุ่มในรอบ หรือหลังจบรอบ','Change players before the first spin of a round or after it ends'):''}$('btnNew').disabled=G.spinning;$('btnSeat').disabled=G.spinning;$('btnSet').disabled=G.spinning;
   drawRing();
+  const tid=c?c.id:null;if(tid!=null&&tid!==render.last){const el=$('pl'+tid);if(el){el.classList.add('enter');setTimeout(()=>el.classList.remove('enter'),520)}}render.last=tid;
 }
 
 /* turn ring */
@@ -530,6 +550,7 @@ function drawRing(){
     while(t.getComputedTextLength()+pd>mw&&len>1){len--;t.textContent=full.slice(0,len).join('')+'…'}
     const w=t.getComputedTextLength()+pd;rc.setAttribute('x',-w/2);rc.setAttribute('width',w);
     if(dt){dt.setAttribute('cx',-w/2+10);t.setAttribute('x',4)}
+    if(g.classList.contains('cur')){const h=rc.cloneNode();h.setAttribute('class','halo');g.querySelector('g').insertBefore(h,rc)}
   });
   s.querySelectorAll('.cMid,.cTop,.cBot').forEach(t=>{const full=[...t.textContent],mw=2*fr*.9+SL;let len=full.length;while(t.getComputedTextLength()>mw&&len>1){len--;t.textContent=full.slice(0,len).join('')+'…'}});
   /* legend */
