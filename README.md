@@ -3,7 +3,7 @@
 เกมสุ่มเลขหารลงตัว ใครแพ้เลี้ยงกาแฟ · Developed & Designed by Somsak Pongchavalitkool
 
 - เล่น: https://harlongtuabysomsak.netlify.app/
-- เวอร์ชัน: 2.9
+- เวอร์ชัน: 3.0
 
 ไฟล์ทั้งหมดเป็นเว็บแบบ static (ไม่ต้อง build) Netlify ดึงจาก branch `main` ไปขึ้นเว็บอัตโนมัติ
 
